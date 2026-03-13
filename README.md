@@ -45,8 +45,12 @@ The dataset is commonly used in academic research on cryptocurrency fraud and fi
 
 ```
 .
-├── README.md
-└── 01_elliptic_bitcoin_fraud_eda.ipynb
+- README.md
+- notebooks
+- 01_elliptic_bitcoin_fraud_eda.ipynb
+- 02_baseline_models.ipynb
+- experiments
+-- results.md
 ```
 
 This first stage focuses on understanding the dataset before building models.
@@ -157,3 +161,22 @@ Fraud detection in financial networks often involves identifying patterns of coo
 This project explores how **network structure and transaction features together can improve fraud detection performance**.
 
 ---
+## Baseline Models
+
+After exploratory analysis, we trained simple predictive models on the labeled transactions:
+
+- **Logistic Regression**  
+- **Random Forest**  
+- **Gradient Boosted Trees**
+
+Metrics were computed on a held-out test set, and the results are logged in `experiments/results.md`.
+
+| Model | F1 Score |
+|-------|----------|
+| Logistic Regression | 0.774 |
+| Random Forest | 0.934 |
+| Gradient Boosted Trees | 0.921 |
+
+Next steps:
+- Incorporate graph-based features (degree, centrality, connectivity)
+- Build a Graph Neural Network for improved fraud detection
